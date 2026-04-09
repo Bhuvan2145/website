@@ -2,117 +2,127 @@
 <html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My DevOps Web App</title>
+    <title>DevOps Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <style>
         body {
             margin: 0;
             font-family: Arial;
             text-align: center;
+            background: #0f172a;
             color: white;
-            background: linear-gradient(-45deg, #ff6b6b, #6b6bff, #00c9a7, #f9ca24);
-            background-size: 400% 400%;
-            animation: gradient 10s ease infinite;
-            transition: 0.5s;
-        }
-
-        .dark {
-            background: black;
-            color: white;
-            animation: none;
-        }
-
-        @keyframes gradient {
-            0% {
-                background-position: 0%
-            }
-
-            50% {
-                background-position: 100%
-            }
-
-            100% {
-                background-position: 0%
-            }
         }
 
         .container {
-            margin-top: 50px;
+            margin-top: 60px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #38bdf8;
         }
 
         button {
-            padding: 10px 20px;
-            margin: 10px;
+            padding: 10px 15px;
+            margin-top: 10px;
             border: none;
+            background: #38bdf8;
+            color: black;
             cursor: pointer;
-            font-size: 16px;
             border-radius: 5px;
         }
-    </style>
 
+        .light {
+            background: #f1f5f9;
+            color: black;
+        }
+    </style>
 </head>
 
 <body>
 
     <div class="container">
 
-        <h1>🚀 My Cloud Web App</h1>
+        <h1>🚀 DevOps Dashboard</h1>
+
+        <!-- Greeting -->
+        <div class="card">
+            <h2 id="greet">Hello</h2>
+        </div>
 
         <!-- Clock -->
-        <h2>⏰ <span id="clock"></span></h2>
+        <div class="card">
+            <h2>⏰ <span id="time"></span></h2>
+        </div>
 
-        <!-- Counter -->
-        <h2>🔥 Click Counter: <span id="count">0</span></h2>
-        <button onclick="increase()">Click Me</button>
+        <!-- Visitor Counter -->
+        <div class="card">
+            <h3>📊 Visits: <span id="visits"></span></h3>
+        </div>
 
-        <br>
+        <!-- DevOps Tips -->
+        <div class="card">
+            <p id="tip">Click below for DevOps Tip</p>
+            <button onclick="newTip()">💡 Get Tip</button>
+        </div>
 
-        <!-- Dark Mode -->
-        <button onclick="toggleMode()">🌗 Toggle Dark Mode</button>
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()">🎨 Toggle Theme</button>
 
-        <br><br>
-
-        <!-- Quote Generator -->
-        <p id="quote">💡 Click below to get motivated!</p>
-        <button onclick="generate()">New Quote</button>
+        <p style="margin-top:30px;">Hosted on AWS EC2 | Apache Server</p>
 
     </div>
 
     <script>
-
         // CLOCK
         setInterval(() => {
-            document.getElementById("clock").innerText = new Date().toLocaleTimeString();
+            document.getElementById("time").innerText =
+                new Date().toLocaleTimeString();
         }, 1000);
 
-        // COUNTER
-        let count = 0;
-        function increase() {
-            count++;
-            document.getElementById("count").innerText = count;
-        }
+        // GREETING
+        let hour = new Date().getHours();
+        let greeting = "Hello";
 
-        // DARK MODE
-        function toggleMode() {
-            document.body.classList.toggle("dark");
-        }
+        if (hour < 12) greeting = "🌅 Good Morning";
+        else if (hour < 18) greeting = "☀️ Good Afternoon";
+        else greeting = "🌙 Good Evening";
 
-        // QUOTES
-        const quotes = [
-            "Push yourself, because no one else will.",
-            "Success starts with self-discipline.",
-            "Dream big. Work hard.",
-            "Stay consistent and never give up.",
-            "Small steps every day = big results"
+        document.getElementById("greet").innerText = greeting;
+
+        // VISITS (Local Storage)
+        let visits = localStorage.getItem("visits") || 0;
+        visits++;
+        localStorage.setItem("visits", visits);
+        document.getElementById("visits").innerText = visits;
+
+        // DEVOPS TIPS
+        const tips = [
+            "Use CI/CD for faster deployment",
+            "Monitor systems using CloudWatch",
+            "Automate everything you can",
+            "Use Docker for consistency",
+            "Keep backups regularly"
         ];
 
-        function generate() {
-            let random = Math.floor(Math.random() * quotes.length);
-            document.getElementById("quote").innerText = quotes[random];
+        function newTip() {
+            let r = Math.floor(Math.random() * tips.length);
+            document.getElementById("tip").innerText = tips[r];
         }
 
+        // THEME
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+        }
     </script>
 
 </body>
