@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My DevOps Web App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            text-align: center;
+            color: white;
+            background: linear-gradient(-45deg, #ff6b6b, #6b6bff, #00c9a7, #f9ca24);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+            transition: 0.5s;
+        }
+
+        .dark {
+            background: black;
+            color: white;
+            animation: none;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0%
+            }
+
+            50% {
+                background-position: 100%
+            }
+
+            100% {
+                background-position: 0%
+            }
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚀 My Cloud Web App</h1>
+
+        <!-- Clock -->
+        <h2>⏰ <span id="clock"></span></h2>
+
+        <!-- Counter -->
+        <h2>🔥 Click Counter: <span id="count">0</span></h2>
+        <button onclick="increase()">Click Me</button>
+
+        <br>
+
+        <!-- Dark Mode -->
+        <button onclick="toggleMode()">🌗 Toggle Dark Mode</button>
+
+        <br><br>
+
+        <!-- Quote Generator -->
+        <p id="quote">💡 Click below to get motivated!</p>
+        <button onclick="generate()">New Quote</button>
+
+    </div>
+
+    <script>
+
+        // CLOCK
+        setInterval(() => {
+            document.getElementById("clock").innerText = new Date().toLocaleTimeString();
+        }, 1000);
+
+        // COUNTER
+        let count = 0;
+        function increase() {
+            count++;
+            document.getElementById("count").innerText = count;
+        }
+
+        // DARK MODE
+        function toggleMode() {
+            document.body.classList.toggle("dark");
+        }
+
+        // QUOTES
+        const quotes = [
+            "Push yourself, because no one else will.",
+            "Success starts with self-discipline.",
+            "Dream big. Work hard.",
+            "Stay consistent and never give up.",
+            "Small steps every day = big results"
+        ];
+
+        function generate() {
+            let random = Math.floor(Math.random() * quotes.length);
+            document.getElementById("quote").innerText = quotes[random];
+        }
+
+    </script>
+
+</body>
+
+</html>
